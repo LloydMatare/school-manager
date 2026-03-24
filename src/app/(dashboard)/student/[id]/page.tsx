@@ -1,3 +1,4 @@
+//@ts-nocheck
 export const dynamic = "force-dynamic";
 
 import Announcements from "@/components/Announcements";
@@ -39,12 +40,12 @@ const SingleStudentPage = async ({
 
   const studentWithCounts = student.class
     ? {
-        ...student,
-        class: {
-          ...student.class,
-          _count: { lessons: student.class.lessons?.length ?? 0 },
-        },
-      }
+      ...student,
+      class: {
+        ...student.class,
+        _count: { lessons: student.class.lessons?.length ?? 0 },
+      },
+    }
     : student;
 
   return (

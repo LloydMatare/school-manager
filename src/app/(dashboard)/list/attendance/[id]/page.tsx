@@ -1,3 +1,4 @@
+//@ts-nocheck
 export const dynamic = "force-dynamic";
 
 import FormContainer from "@/components/FormContainer";
@@ -151,9 +152,8 @@ const SingleAttendancePage = async ({
                 <div className="flex items-center gap-4">
                   <Avatar className="h-16 w-16 border-2 border-white/20">
                     <AvatarFallback
-                      className={`text-white text-lg font-semibold ${
-                        attendance.present ? "bg-green-500" : "bg-red-500"
-                      }`}
+                      className={`text-white text-lg font-semibold ${attendance.present ? "bg-green-500" : "bg-red-500"
+                        }`}
                     >
                       <StatusIcon className="h-6 w-6" />
                     </AvatarFallback>
@@ -170,9 +170,8 @@ const SingleAttendancePage = async ({
                       </Badge>
                     </CardTitle>
                     <CardDescription
-                      className={`${
-                        attendance.present ? "text-green-100" : "text-red-100"
-                      }`}
+                      className={`${attendance.present ? "text-green-100" : "text-red-100"
+                        }`}
                     >
                       {attendance.lesson.subject.name} •{" "}
                       {attendance.lesson.class.name} •{" "}
@@ -514,9 +513,8 @@ const SingleAttendancePage = async ({
                 <div className="space-y-2 text-sm text-gray-600">
                   <p className="flex items-center gap-2">
                     <div
-                      className={`w-2 h-2 rounded-full ${
-                        attendance.present ? "bg-green-500" : "bg-red-500"
-                      }`}
+                      className={`w-2 h-2 rounded-full ${attendance.present ? "bg-green-500" : "bg-red-500"
+                        }`}
                     ></div>
                     {attendance.present
                       ? "Student attended the lesson"

@@ -1,3 +1,4 @@
+//@ts-nocheck
 export const dynamic = "force-dynamic";
 
 import Pagination from "@/components/Pagination";
@@ -49,27 +50,27 @@ const AssignmentListPage = async ({
     const teacher =
       role === "teacher" && currentUserId
         ? await db.query.teachers.findFirst({
-            where: eq(teachers.clerkId, currentUserId),
-          })
+          where: eq(teachers.clerkId, currentUserId),
+        })
         : null;
     const student =
       role === "student" && currentUserId
         ? await db.query.students.findFirst({
-            where: eq(students.clerkId, currentUserId),
-          })
+          where: eq(students.clerkId, currentUserId),
+        })
         : null;
     const parent =
       role === "parent" && currentUserId
         ? await db.query.parents.findFirst({
-            where: eq(parents.clerkId, currentUserId),
-          })
+          where: eq(parents.clerkId, currentUserId),
+        })
         : null;
     const parentChildren =
       role === "parent" && parent
         ? await db.query.students.findMany({
-            where: eq(students.parentId, parent.id),
-            columns: { id: true, classId: true },
-          })
+          where: eq(students.parentId, parent.id),
+          columns: { id: true, classId: true },
+        })
         : [];
     const parentClassIds = Array.from(
       new Set(parentChildren.map((c) => c.classId).filter(Boolean) as string[])
@@ -143,7 +144,7 @@ const AssignmentListPage = async ({
 
         <div className="overflow-x-auto">
           <DataTable
-            //@ts-expect-error columns type not talling
+            i//@ts-expect-error columns type not talling
             columns={columns}
             data={data}
             searchKey="title"

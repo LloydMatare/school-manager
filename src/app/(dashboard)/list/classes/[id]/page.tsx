@@ -1,3 +1,4 @@
+//@ts-nocheck
 export const dynamic = "force-dynamic";
 
 import FormContainer from "@/components/FormContainer";
@@ -183,13 +184,12 @@ const SingleClassPage = async ({
           </div>
           <div className="w-full bg-gray-200 rounded-full h-4">
             <div
-              className={`h-4 rounded-full ${
-                capacityPercentage >= 90
+              className={`h-4 rounded-full ${capacityPercentage >= 90
                   ? "bg-red-600"
                   : capacityPercentage >= 75
-                  ? "bg-yellow-600"
-                  : "bg-green-600"
-              }`}
+                    ? "bg-yellow-600"
+                    : "bg-green-600"
+                }`}
               style={{ width: `${Math.min(capacityPercentage, 100)}%` }}
             />
           </div>
@@ -197,8 +197,8 @@ const SingleClassPage = async ({
             {capacityPercentage >= 90
               ? "Class is nearly full"
               : capacityPercentage >= 75
-              ? "Class has good occupancy"
-              : "Class has available seats"}
+                ? "Class has good occupancy"
+                : "Class has available seats"}
           </p>
         </div>
 

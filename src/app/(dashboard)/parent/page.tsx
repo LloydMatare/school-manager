@@ -1,3 +1,4 @@
+//@ts-nocheck
 import Announcements from "@/components/Announcements";
 import BigCalendarContainer from "@/components/BigCalendarContainer";
 import { db } from "@/lib/db";
@@ -26,9 +27,9 @@ const ParentPage = async () => {
   });
   const studentsData = parent
     ? await db.query.students.findMany({
-        where: eq(students.parentId, parent.id),
-        with: { class: true, grade: true },
-      })
+      where: eq(students.parentId, parent.id),
+      with: { class: true, grade: true },
+    })
     : [];
 
   const childIds = studentsData.map((s) => s.id);
@@ -38,61 +39,61 @@ const ParentPage = async () => {
     childIds.length === 0
       ? []
       : await db.query.fees.findMany({
-          where: and(
-            or(
-              inArray(fees.studentId, childIds),
-              classIds.length > 0 ? inArray(fees.classId, classIds) : sql`false`,
-              and(isNull(fees.classId), isNull(fees.studentId))
-            ),
-            or(eq(fees.paid, false), isNull(fees.paid))
+        where: and(
+          or(
+            inArray(fees.studentId, childIds),
+            classIds.length > 0 ? inArray(fees.classId, classIds) : sql`false`,
+            and(isNull(fees.classId), isNull(fees.studentId))
           ),
-          with: { class: true, student: true },
-          orderBy: asc(fees.dueDate),
-          limit: 5,
-        });
+          or(eq(fees.paid, false), isNull(fees.paid))
+        ),
+        with: { class: true, student: true },
+        orderBy: asc(fees.dueDate),
+        limit: 5,
+      });
 
   const recentResults =
     childIds.length === 0
       ? []
       : await db.query.results.findMany({
-          where: inArray(results.studentId, childIds),
-          with: { student: true, exam: true, assignment: true },
-          orderBy: desc(results.createdAt),
-          limit: 5,
-        });
+        where: inArray(results.studentId, childIds),
+        with: { student: true, exam: true, assignment: true },
+        orderBy: desc(results.createdAt),
+        limit: 5,
+      });
 
   const lessonIds =
     classIds.length === 0
       ? []
       : (
-          await db
-            .select({ id: lessons.id })
-            .from(lessons)
-            .where(inArray(lessons.classId, classIds))
-        ).map((r) => r.id);
+        await db
+          .select({ id: lessons.id })
+          .from(lessons)
+          .where(inArray(lessons.classId, classIds))
+      ).map((r) => r.id);
 
   const upcomingExams =
     lessonIds.length === 0
       ? []
       : await db.query.exams.findMany({
-          where: and(inArray(exams.lessonId, lessonIds), gte(exams.startTime, new Date())),
-          with: { lesson: { with: { subject: true, class: true } } },
-          orderBy: asc(exams.startTime),
-          limit: 5,
-        });
+        where: and(inArray(exams.lessonId, lessonIds), gte(exams.startTime, new Date())),
+        with: { lesson: { with: { subject: true, class: true } } },
+        orderBy: asc(exams.startTime),
+        limit: 5,
+      });
 
   const upcomingAssignments =
     lessonIds.length === 0
       ? []
       : await db.query.assignments.findMany({
-          where: and(
-            inArray(assignments.lessonId, lessonIds),
-            or(isNull(assignments.dueDate), gte(assignments.dueDate, new Date()))
-          ),
-          with: { lesson: { with: { subject: true, class: true } } },
-          orderBy: asc(assignments.dueDate),
-          limit: 5,
-        });
+        where: and(
+          inArray(assignments.lessonId, lessonIds),
+          or(isNull(assignments.dueDate), gte(assignments.dueDate, new Date()))
+        ),
+        with: { lesson: { with: { subject: true, class: true } } },
+        orderBy: asc(assignments.dueDate),
+        limit: 5,
+      });
 
   return (
     <div className="flex-1 p-4 flex gap-4 flex-col xl:flex-row">

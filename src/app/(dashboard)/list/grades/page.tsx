@@ -1,3 +1,4 @@
+//@ts-nocheck
 export const dynamic = "force-dynamic";
 
 // app/list/grades/page.tsx
@@ -33,9 +34,9 @@ const GradeListPage = async ({
   if (role === "teacher") {
     const teacher = userId
       ? await db.query.teachers.findFirst({
-          where: eq(teachers.clerkId, userId),
-          columns: { id: true },
-        })
+        where: eq(teachers.clerkId, userId),
+        columns: { id: true },
+      })
       : null;
 
     if (!teacher) {

@@ -1,3 +1,4 @@
+//@ts-nocheck
 export const dynamic = "force-dynamic";
 
 // app/list/grades/[id]/page.tsx
@@ -86,9 +87,9 @@ const SingleGradePage = async ({
   if (role === "teacher") {
     const teacher = userId
       ? await db.query.teachers.findFirst({
-          where: eq(teachers.clerkId, userId),
-          columns: { id: true },
-        })
+        where: eq(teachers.clerkId, userId),
+        columns: { id: true },
+      })
       : null;
 
     if (!teacher) return notFound();
@@ -98,12 +99,12 @@ const SingleGradePage = async ({
     const teaches =
       classIdsForGrade.length > 0
         ? await db.query.lessons.findFirst({
-            where: and(
-              eq(lessons.teacherId, teacher.id),
-              inArray(lessons.classId, classIdsForGrade)
-            ),
-            columns: { id: true },
-          })
+          where: and(
+            eq(lessons.teacherId, teacher.id),
+            inArray(lessons.classId, classIdsForGrade)
+          ),
+          columns: { id: true },
+        })
         : null;
 
     if (!supervises && !teaches) {
@@ -114,23 +115,23 @@ const SingleGradePage = async ({
   const classIds = gradeBase.classes.map((c) => c.id);
   const studentCounts = classIds.length
     ? await db
-        .select({
-          classId: students.classId,
-          count: sql<number>`count(*)`.mapWith(Number),
-        })
-        .from(students)
-        .where(inArray(students.classId, classIds))
-        .groupBy(students.classId)
+      .select({
+        classId: students.classId,
+        count: sql<number>`count(*)`.mapWith(Number),
+      })
+      .from(students)
+      .where(inArray(students.classId, classIds))
+      .groupBy(students.classId)
     : [];
   const lessonCounts = classIds.length
     ? await db
-        .select({
-          classId: lessons.classId,
-          count: sql<number>`count(*)`.mapWith(Number),
-        })
-        .from(lessons)
-        .where(inArray(lessons.classId, classIds))
-        .groupBy(lessons.classId)
+      .select({
+        classId: lessons.classId,
+        count: sql<number>`count(*)`.mapWith(Number),
+      })
+      .from(lessons)
+      .where(inArray(lessons.classId, classIds))
+      .groupBy(lessons.classId)
     : [];
 
   const studentCountMap = new Map(

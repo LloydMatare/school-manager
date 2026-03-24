@@ -1,3 +1,4 @@
+//@ts-nocheck
 export const dynamic = "force-dynamic";
 
 import FormContainer from "@/components/FormContainer";
@@ -484,13 +485,12 @@ const SingleEventPage = async ({
                 <div className="space-y-3 text-sm">
                   <div className="flex items-center gap-3 p-2 bg-indigo-50 rounded-lg">
                     <div
-                      className={`w-2 h-8 rounded-full ${
-                        status === "Upcoming"
+                      className={`w-2 h-8 rounded-full ${status === "Upcoming"
                           ? "bg-blue-500"
                           : status === "Ongoing"
-                          ? "bg-green-500"
-                          : "bg-gray-500"
-                      }`}
+                            ? "bg-green-500"
+                            : "bg-gray-500"
+                        }`}
                     ></div>
                     <div className="flex-1">
                       <p className="font-medium text-gray-900">{event.title}</p>

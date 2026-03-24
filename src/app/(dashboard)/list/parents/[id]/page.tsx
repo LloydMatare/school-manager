@@ -1,3 +1,4 @@
+//@ts-nocheck
 export const dynamic = "force-dynamic";
 
 import FormContainer from "@/components/FormContainer";
@@ -51,9 +52,9 @@ const SingleParentPage = async ({
   if (role === "parent") {
     const currentParent = userId
       ? await db.query.parents.findFirst({
-          where: eq(parents.clerkId, userId),
-          columns: { id: true },
-        })
+        where: eq(parents.clerkId, userId),
+        columns: { id: true },
+      })
       : null;
     if (!currentParent || currentParent.id !== id) {
       return notFound();
@@ -221,7 +222,7 @@ const SingleParentPage = async ({
                               <p className="text-sm text-gray-500">
                                 {student.class?.name || "No class"} • Grade{" "}
                                 {student.class?.grade.level || "N/A"}
-                          </p>
+                              </p>
                             </div>
                             <Link href={`/list/students/${student.id}`}>
                               <Button

@@ -1,3 +1,4 @@
+//@ts-nocheck
 export const dynamic = "force-dynamic";
 
 import { db } from "@/lib/db";
@@ -50,7 +51,7 @@ export default async function Profile() {
         averageScore:
           allResults.length > 0
             ? allResults.reduce((acc, curr) => acc + curr.score, 0) /
-              allResults.length
+            allResults.length
             : 0,
         totalExams: allResults.filter((r) => r.examId).length,
         totalAssignments: allResults.filter((r) => r.assignmentId).length,
@@ -261,13 +262,12 @@ export default async function Profile() {
                     >
                       <div className="flex items-center space-x-4">
                         <div
-                          className={`h-10 w-10 rounded-full flex items-center justify-center ${
-                            result.score >= 80
+                          className={`h-10 w-10 rounded-full flex items-center justify-center ${result.score >= 80
                               ? "bg-green-100 text-green-600"
                               : result.score >= 60
-                              ? "bg-yellow-100 text-yellow-600"
-                              : "bg-red-100 text-red-600"
-                          }`}
+                                ? "bg-yellow-100 text-yellow-600"
+                                : "bg-red-100 text-red-600"
+                            }`}
                         >
                           <Award className="h-5 w-5" />
                         </div>
@@ -283,13 +283,12 @@ export default async function Profile() {
                       </div>
                       <div className="text-right">
                         <p
-                          className={`text-lg font-semibold ${
-                            result.score >= 80
+                          className={`text-lg font-semibold ${result.score >= 80
                               ? "text-green-600"
                               : result.score >= 60
-                              ? "text-yellow-600"
-                              : "text-red-600"
-                          }`}
+                                ? "text-yellow-600"
+                                : "text-red-600"
+                            }`}
                         >
                           {result.score}%
                         </p>

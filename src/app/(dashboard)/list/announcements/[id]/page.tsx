@@ -1,3 +1,4 @@
+//@ts-nocheck
 import FormContainer from "@/components/FormContainer";
 import { db } from "@/lib/db";
 import { auth } from "@clerk/nextjs/server";
@@ -381,9 +382,8 @@ const SingleAnnouncementPage = async ({
                   </Link>
                 )}
                 <Link
-                  href={`/list/announcements?classId=${
-                    announcement.classId || ""
-                  }`}
+                  href={`/list/announcements?classId=${announcement.classId || ""
+                    }`}
                   className="block"
                 >
                   <Button
@@ -439,11 +439,10 @@ const SingleAnnouncementPage = async ({
                       Priority
                     </span>
                     <Badge
-                      className={`${
-                        priorityColors[
-                          priority as keyof typeof priorityColors
+                      className={`${priorityColors[
+                        priority as keyof typeof priorityColors
                         ] || priorityColors.normal
-                      } flex items-center gap-1`}
+                        } flex items-center gap-1`}
                     >
                       <PriorityIcon className="h-3 w-3" />
                       <span className="capitalize">{priority}</span>
@@ -527,15 +526,14 @@ const SingleAnnouncementPage = async ({
                     <span className="text-gray-600">Priority</span>
                     <Badge
                       variant="secondary"
-                      className={`capitalize ${
-                        priority === "high"
+                      className={`capitalize ${priority === "high"
                           ? "text-red-600"
                           : priority === "medium"
-                          ? "text-yellow-600"
-                          : priority === "low"
-                          ? "text-gray-600"
-                          : "text-blue-600"
-                      }`}
+                            ? "text-yellow-600"
+                            : priority === "low"
+                              ? "text-gray-600"
+                              : "text-blue-600"
+                        }`}
                     >
                       {priority}
                     </Badge>

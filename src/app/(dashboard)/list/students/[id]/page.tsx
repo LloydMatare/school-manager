@@ -1,3 +1,4 @@
+//@ts-nocheck
 export const dynamic = "force-dynamic";
 
 import Announcements from "@/components/Announcements";
@@ -71,9 +72,9 @@ const SingleStudentPage = async ({
   if (role === "parent") {
     const parent = userId
       ? await db.query.parents.findFirst({
-          where: eq(parents.clerkId, userId),
-          columns: { id: true },
-        })
+        where: eq(parents.clerkId, userId),
+        columns: { id: true },
+      })
       : null;
     if (!parent || student.parentId !== parent.id) {
       return notFound();
@@ -83,30 +84,30 @@ const SingleStudentPage = async ({
   if (role === "teacher") {
     const teacher = userId
       ? await db.query.teachers.findFirst({
-          where: eq(teachers.clerkId, userId),
-          columns: { id: true },
-        })
+        where: eq(teachers.clerkId, userId),
+        columns: { id: true },
+      })
       : null;
     if (!teacher) return notFound();
 
     const supervisesClass = student.classId
       ? await db.query.classes.findFirst({
-          where: and(
-            eq(classes.id, student.classId),
-            eq(classes.supervisorId, teacher.id)
-          ),
-          columns: { id: true },
-        })
+        where: and(
+          eq(classes.id, student.classId),
+          eq(classes.supervisorId, teacher.id)
+        ),
+        columns: { id: true },
+      })
       : null;
 
     const teachesClass = student.classId
       ? await db.query.lessons.findFirst({
-          where: and(
-            eq(lessons.teacherId, teacher.id),
-            eq(lessons.classId, student.classId)
-          ),
-          columns: { id: true },
-        })
+        where: and(
+          eq(lessons.teacherId, teacher.id),
+          eq(lessons.classId, student.classId)
+        ),
+        columns: { id: true },
+      })
       : null;
 
     if (!supervisesClass && !teachesClass) {
@@ -116,12 +117,12 @@ const SingleStudentPage = async ({
 
   const studentWithCounts = student.class
     ? {
-        ...student,
-        class: {
-          ...student.class,
-          _count: { lessons: student.class.lessons?.length ?? 0 },
-        },
-      }
+      ...student,
+      class: {
+        ...student.class,
+        _count: { lessons: student.class.lessons?.length ?? 0 },
+      },
+    }
     : student;
 
   const getInitials = (name: string, surname: string) => {

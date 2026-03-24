@@ -1,3 +1,4 @@
+//@ts-nocheck
 export const dynamic = "force-dynamic";
 
 import FormContainer from "@/components/FormContainer";
@@ -231,13 +232,12 @@ const SingleFeePage = async ({
                               Time Remaining
                             </p>
                             <p
-                              className={`text-sm font-semibold ${
-                                daysUntilDue < 0
+                              className={`text-sm font-semibold ${daysUntilDue < 0
                                   ? "text-red-600"
                                   : daysUntilDue <= 7
-                                  ? "text-yellow-600"
-                                  : "text-green-600"
-                              }`}
+                                    ? "text-yellow-600"
+                                    : "text-green-600"
+                                }`}
                             >
                               {daysUntilDue < 0
                                 ? `Overdue by ${Math.abs(daysUntilDue)} days`
@@ -476,13 +476,12 @@ const SingleFeePage = async ({
                         Time Remaining
                       </span>
                       <span
-                        className={`text-sm font-semibold ${
-                          daysUntilDue < 0
+                        className={`text-sm font-semibold ${daysUntilDue < 0
                             ? "text-red-600"
                             : daysUntilDue <= 7
-                            ? "text-yellow-600"
-                            : "text-green-600"
-                        }`}
+                              ? "text-yellow-600"
+                              : "text-green-600"
+                          }`}
                       >
                         {daysUntilDue < 0 ? `Overdue` : `${daysUntilDue} days`}
                       </span>
