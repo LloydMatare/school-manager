@@ -2,7 +2,7 @@ import "dotenv/config";
 import { migrate } from "drizzle-orm/node-postgres/migrator";
 import { drizzle } from "drizzle-orm/node-postgres";
 import { Pool } from "pg";
-import * as schema from "../src/lib/schema.ts";
+import * as schema from "../src/lib/schema";
 
 const connectionString = process.env.DATABASE_URL;
 if (!connectionString) {
